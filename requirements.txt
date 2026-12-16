@@ -1,0 +1,7 @@
+opencv-python-headless
+easyocr
+numpy
+streamlit>=1.39
+transformers>=4.40,<5
+torch
+pillow
