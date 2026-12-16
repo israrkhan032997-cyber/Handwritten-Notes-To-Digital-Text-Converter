@@ -1,33 +1,42 @@
 # Handwritten Notes to Digital Text Converter
 
-Upload a handwritten image, extract its text with EasyOCR, copy it, download it, or find it saved in `outputs/text_files/`.
+A web application that converts photos or scans of handwritten notes into editable digital text. Users can upload an image, choose between EasyOCR or TrOCR recognition with optional OpenCV thresholding, edit the extracted text, and download it as a text file.
 
-**Stack:** Python 3.10+, OpenCV, EasyOCR, NumPy, Streamlit
+## Live Demo
+https://handwritten-notes-to-digital-text-converter-uywjtxsphdpvvpomuk.streamlit.app/
 
-## Run
-```bash
-cd project_root
-python -m venv venv
-venv\Scripts\activate          # Windows (Linux/Mac: source venv/bin/activate)
-pip install -r requirements.txt
-streamlit run app.py
-```
-Internet is needed on the first run to download the EasyOCR model (about 100 MB).
+## Screenshot
+![Handwritten Notes to Digital Text Converter](assets/screenshot.jpg)
 
-## Workflow
-Load image → grayscale → resize → noise reduction → thresholding → EasyOCR → clean text → save → display
+## Tech Stack
+- Language: Python 3.10+
+- Interface: Streamlit
+- Image Processing: OpenCV, NumPy, Pillow
+- OCR Engines: EasyOCR, Hugging Face Transformers (microsoft/trocr-base-handwritten), PyTorch
 
-## Modules
-| Module | Location |
-|---|---|
-| Image preprocessing | `utils/image_utils.py` |
-| OCR, text cleaning, output handling | `utils/ocr_utils.py` |
-| User interface | `app.py` |
+## Getting Started
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/israrkhan032997-cyber/Handwritten-Notes-To-Digital-Text-Converter.git
+   cd Handwritten-Notes-To-Digital-Text-Converter
+   ```
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   # Windows
+   venv\Scripts\activate
+   # macOS / Linux
+   source venv/bin/activate
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Start the application:
+   ```bash
+   streamlit run app.py
+   ```
+   Internet access is required on the first run to download the OCR models locally.
 
-## Dataset
-Download the IAM handwriting dataset from Kaggle, pick 5–10 clear images and put them in `dataset/input_images/`.
-Type the correct text of each into `dataset/output_text/<image name>.txt` to compare accuracy.
-Logs are written to `outputs/logs/app.log`.
-
-## Limitations
-EasyOCR is mainly trained on printed text. For handwriting choose **TrOCR** in the sidebar: a free pretrained model that runs locally (large first-run download, slower on CPU). It is an addition to the required tech stack. No engine is error free, so check the text. English only.
+## Environment Variables
+None required. All OCR models run locally without API keys.
